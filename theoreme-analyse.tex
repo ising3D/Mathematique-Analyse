@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\geometry{margin=25mm}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!80!black,
+    urlcolor=blue!80!black
+}
+
+% Configuration des environnements mathématiques
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{corollary}[theorem]{Corollaire}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{\textbf{Fondements d'Analyse Réelle (Niveau L1)}}
+\author{Licence de Mathématiques}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\vspace{1em}
+\hrule
+\vspace{1.5em}
+
+\section{Le Théorème Fondamental de l'Analyse}
+
+Ce résultat établit le lien direct entre les deux opérations fondamentales du calcul infinitésimal : la dérivation et l'intégration.
+
+\subsection{Première partie : La primitive d'une fonction continue}
+
+\begin{theorem}[Théorème fondamental de l'analyse -- Forme 1]
+Soit $f : [a, b] \to \R$ une fonction continue. On définit la fonction $F : [a, b] \to \R$ par :
+\begin{equation}
+    F(x) = \int_a^x f(t) \, dt.
+\end{equation}
+Alors $F$ est dérivable sur $[a, b]$, et pour tout $x \in [a, b]$ :
+\begin{equation}
+    F'(x) = f(x).
+\end{equation}
+En d'autres termes, $F$ est une primitive de $f$ sur $[a, b]$.
+\end{theorem}
+
+\begin{proof}
+Soit $x_0 \in [a, b]$. On étudie le taux d'accroissement de $F$ en $x_0$. Pour tout $h \neq 0$ tel que $x_0 + h \in [a, b]$ :
+\begin{equation}
+    \frac{F(x_0 + h) - F(x_0)}{h} = \frac{1}{h} \left( \int_a^{x_0+h} f(t)\,dt - \int_a^{x_0} f(t)\,dt \right).
+\end{equation}
+Par la relation de Chasles, cette différence se simplifie :
+\begin{equation}
+    \frac{F(x_0 + h) - F(x_0)}{h} = \frac{1}{h} \int_{x_0}^{x_0+h} f(t)\,dt.
+\end{equation}
+Comme $\frac{1}{h} \int_{x_0}^{x_0+h} 1 \, dt = 1$, on peut insérer la constante $f(x_0)$ sous l'intégrale :
+\begin{equation}
+    \frac{F(x_0 + h) - F(x_0)}{h} - f(x_0) = \frac{1}{h} \int_{x_0}^{x_0+h} (f(t) - f(x_0))\,dt.
+\end{equation}
+En utilisant l'inégalité triangulaire pour les intégrales (ou l'inégalité de la moyenne) :
+\begin{equation}
+    \left| \frac{F(x_0 + h) - F(x_0)}{h} - f(x_0) \right| \le \frac{1}{|h|} \left| \int_{x_0}^{x_0+h} |f(t) - f(x_0)|\,dt \right|.
+\end{equation}
+
+Soit $\varepsilon > 0$. Par continuité de $f$ au point $x_0$, il existe $\eta > 0$ tel que :
+\begin{equation}
+    \forall t \in [a, b], \quad |t - x_0| \le \eta \implies |f(t) - f(x_0)| \le \varepsilon.
+\end{equation}
+Dès lors, pour tout $h$ vérifiant $0 < |h| \le \eta$, et pour tout $t$ compris entre $x_0$ et $x_0 + h$, on a $|t - x_0| \le |h| \le \eta$, d'où :
+\begin{equation}
+    \left| \frac{F(x_0 + h) - F(x_0)}{h} - f(x_0) \right| \le \frac{1}{|h|} \left| \int_{x_0}^{x_0+h} \varepsilon \, dt \right| = \frac{1}{|h|} \cdot \varepsilon |h| = \varepsilon.
+\end{equation}
+Ceci prouve que :
+\begin{equation}
+    \lim_{h \to 0} \frac{F(x_0 + h) - F(x_0)}{h} = f(x_0).
+\end{equation}
+La fonction $F$ est donc dérivable en tout point $x_0 \in [a, b]$ et $F'(x_0) = f(x_0)$.
+\end{proof}
+
+\subsection{Deuxième partie : Calcul intégral via les primitives}
+
+\begin{theorem}[Théorème fondamental de l'analyse -- Forme 2]
+Soit $f : [a, b] \to \R$ une fonction continue, et soit $G : [a, b] \to \R$ une primitive quelconque de $f$ sur $[a, b]$ (i.e. $G' = f$). Alors :
+\begin{equation}
+    \int_a^b f(t)\,dt = G(b) - G(a).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Posons $F(x) = \int_a^x f(t)\,dt$. D'après la première partie, $F'(x) = f(x) = G'(x)$ pour tout $x \in [a, b]$. 
+La dérivée de la différence est nulle sur l'intervalle : $(G - F)'(x) = 0$.
+
+Par le corollaire du théorème des accroissements finis sur un intervalle connexe, il existe une constante $C \in \R$ telle que :
+\begin{equation}
+    G(x) = F(x) + C \quad \forall x \in [a, b].
+\end{equation}
+Or $F(a) = \int_a^a f(t)\,dt = 0$, d'où $G(a) = C$. Ainsi :
+\begin{equation}
+    G(b) - G(a) = (F(b) + C) - C = F(b) = \int_a^b f(t)\,dt.
+\end{equation}
+\end{proof}
+
+\section{Piliers de l'Analyse Réelle en L1}
+
+L'ensemble de ces théorèmes forme la chaîne logique essentielle étudiée en première année :
+$$\text{Weierstrass} \implies \text{Extremum local} \implies \text{Rolle} \implies \text{Accroissements Finis (TAF)} \implies \text{Taylor}$$
+
+\subsection{Théorème des bornes atteintes (Weierstrass)}
+
+\begin{theorem}
+Toute fonction continue sur un segment $[a, b]$ est bornée et atteint ses bornes.
+\end{theorem}
+
+\begin{proof}[Idée de la preuve]
+Soit $f : [a, b] \to \R$ continue.
+\begin{enumerate}
+    \item \textbf{Caractère borné :} Par l'absurde, supposons $f$ non majorée. Il existe une suite $(x_n)$ dans $[a, b]$ telle que $f(x_n) \ge n$. Par le théorème de Bolzano-Weierstrass, $(x_n)$ admet une sous-suite convergente $x_{\varphi(n)} \to \ell \in [a, b]$. Par continuité, $f(x_{\varphi(n)}) \to f(\ell)$, ce qui contredit le fait que $f(x_{\varphi(n)}) \ge \varphi(n) \to +\infty$.
+    \item \textbf{Bornes atteintes :} Soit $M = \sup_{x \in [a, b]} f(x) < +\infty$. Par définition du supremum, il existe une suite $(y_n)$ telle que $f(y_n) \to M$. En extrayant une sous-suite convergente $y_{\psi(n)} \to x_M \in [a, b]$, la continuité impose $f(x_M) = M$. Le même raisonnement s'applique à l'infimum.
+\end{enumerate}
+\end{proof}
+
+\subsection{Condition nécessaire d'extremum local}
+
+\begin{lemma}
+Soit $f : ]a, b[ \to \R$ une fonction dérivable. Si $f$ admet un extremum local en $c \in ]a, b[$, alors $f'(c) = 0$.
+\end{lemma}
+
+\begin{proof}
+Supposons que $c$ soit un maximum local. Pour $h > 0$ suffisamment petit, $\frac{f(c+h)-f(c)}{h} \le 0$, donc en passant à la limite à droite : $f'(c) \le 0$. 
+Pour $h < 0$, $\frac{f(c+h)-f(c)}{h} \ge 0$, donc en passant à la limite à gauche : $f'(c) \ge 0$. Par conséquent, $f'(c) = 0$.
+\end{proof}
+
+\subsection{Théorème de Rolle}
+
+\begin{theorem}[Rolle]
+Soit $f : [a, b] \to \R$ continue sur $[a, b]$, dérivable sur $]a, b[$, telle que $f(a) = f(b)$. Alors il existe $c \in ]a, b[$ tel que :
+\begin{equation}
+    f'(c) = 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+D'après le théorème des bornes atteintes, $f$ admet un minimum $m$ et un maximum $M$ sur $[a, b]$.
+\begin{itemize}
+    \item Si $m = M$, alors $f$ est constante sur $[a, b]$, et $f'(c) = 0$ pour tout $c \in ]a, b[$.
+    \item Si $m \neq M$, comme $f(a) = f(b)$, l'un au moins des deux extrema (par exemple $M$) est atteint en un point $c \in ]a, b[$. Comme $c$ est un extremum local intérieur, le lemme précédent assure que $f'(c) = 0$.
+\end{itemize}
+\end{proof}
+
+\subsection{Théorème des Accroissements Finis (TAF)}
+
+\begin{theorem}[Égalité des accroissements finis]
+Soit $f : [a, b] \to \R$ continue sur $[a, b]$ et dérivable sur $]a, b[$. Alors il existe $c \in ]a, b[$ tel que :
+\begin{equation}
+    f(b) - f(a) = f'(c)(b - a).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+L'idée est de soustraire à $f$ la fonction affine de la droite sécante reliant $(a, f(a))$ à $(b, f(b))$ pour pouvoir appliquer Rolle. On pose pour tout $x \in [a, b]$ :
+\begin{equation}
+    \varphi(x) = f(x) - \left( f(a) + \frac{f(b) - f(a)}{b - a} (x - a) \right).
+\end{equation}
+La fonction $\varphi$ est continue sur $[a, b]$, dérivable sur $]a, b[$, et vérifie $\varphi(a) = \varphi(b) = 0$. 
+D'après le théorème de Rolle, il existe $c \in ]a, b[$ tel que $\varphi'(c) = 0$. Or :
+\begin{equation}
+    \varphi'(c) = f'(c) - \frac{f(b) - f(a)}{b - a} = 0 \iff f(b) - f(a) = f'(c)(b - a).
+\end{equation}
+\end{proof}
+
+\subsection{Formule de Taylor-Lagrange}
+
+\begin{theorem}
+Soit $n \in \N$ et $f : [a, b] \to \R$ une fonction de classe $C^n$ sur $[a, b]$, et $(n+1)$ fois dérivable sur $]a, b[$. Alors il existe $c \in ]a, b[$ tel que :
+\begin{equation}
+    f(b) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!} (b - a)^k + \frac{f^{(n+1)}(c)}{(n+1)!} (b - a)^{n+1}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+On introduit la constante $K \in \R$ définie de sorte que :
+\begin{equation}
+    f(b) = \sum_{k=0}^n \frac{f^{(k)}(a)}{k!} (b - a)^k + K \frac{(b - a)^{n+1}}{(n+1)!}.
+\end{equation}
+On considère la fonction auxiliaire $\psi : [a, b] \to \R$ définie pour tout $x \in [a, b]$ par :
+\begin{equation}
+    \psi(x) = f(b) - \sum_{k=0}^n \frac{f^{(k)}(x)}{k!} (b - x)^k - K \frac{(b - x)^{n+1}}{(n+1)!}.
+\end{equation}
+On vérifie immédiatement que $\psi(b) = 0$ et, par définition de $K$, que $\psi(a) = 0$. De plus, $\psi$ est continue sur $[a, b]$ et dérivable sur $]a, b[$. Calculons sa dérivée (la somme se simplifie par télescopage) :
+\begin{align}
+    \psi'(x) &= -\left( f'(x) + \sum_{k=1}^n \left( \frac{f^{(k+1)}(x)}{k!} (b-x)^k - \frac{f^{(k)}(x)}{(k-1)!} (b-x)^{k-1} \right) \right) + K \frac{(b-x)^n}{n!} \\
+             &= -\frac{f^{(n+1)}(x)}{n!} (b-x)^n + K \frac{(b-x)^n}{n!} \\
+             &= \frac{(b-x)^n}{n!} \left( K - f^{(n+1)}(x) \right).
+\end{align}
+Par le théorème de Rolle, il existe $c \in ]a, b[$ tel que $\psi'(c) = 0$. Comme $c \neq b$, le facteur $(b-c)^n$ ne s'annule pas, ce qui impose :
+\begin{equation}
+    K = f^{(n+1)}(c).
+\end{equation}
+La substitution de $K$ donne directement la formule cherchée.
+\end{proof}
+
+\end{document}
