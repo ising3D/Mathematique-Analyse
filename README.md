@@ -1,34 +1,43 @@
-Ce depot regroupe les demonstrations detaillees des theoremes fondamentaux abordes au cours de la licence de mathematiques. L'objectif est de formaliser rigoureusement les preuves vues en cours et en travaux diriges, de travailler la redaction en LaTeX et de maintenir une base claire pour les revisions.
+# Mathématique — Analyse (L1)
 
-Sommaire des demonstrations
-Analyse reelle (L1)
-Theoreme fondamental de l'analyse : derivabilite de l'integrale a borne superieure variable et calcul via les primitives.
+Ce dépôt regroupe les démonstrations détaillées des théorèmes fondamentaux abordés au cours de la licence de mathématiques. L'objectif est de formaliser rigoureusement les preuves vues en cours et en travaux dirigés, de travailler la rédaction en LaTeX et de maintenir une base claire pour les révisions.
 
-Theoreme des bornes atteintes (Weierstrass) : compacite sequentielle sur un segment via Bolzano-Weierstrass.
+## Sommaire des démonstrations
 
-Condition necessaire d'extremum local : annulation de la derivee pour un extremum interieur.
+### Analyse réelle (L1)
 
-Theoreme de Rolle : existence d'un point a derivee nulle entre deux points de meme valeur.
+- **Théorème fondamental de l'analyse** : dérivabilité de l'intégrale à borne supérieure variable et calcul via les primitives.
+- **Théorème des bornes atteintes (Weierstrass)** : compacité séquentielle sur un segment via Bolzano-Weierstrass.
+- **Condition nécessaire d'extremum local** : annulation de la dérivée pour un extremum intérieur.
+- **Théorème de Rolle** : existence d'un point à dérivée nulle entre deux points de même valeur.
+- **Théorème des accroissements finis (TAF)** : égalité des accroissements finis et application à la monotonie.
+- **Formule de Taylor-Lagrange** : approximation polynomiale et forme explicite du reste.
+- **Théorème des valeurs intermédiaires** : toute valeur comprise entre $f(a)$ et $f(b)$ est atteinte par une fonction continue sur $[a, b]$ (preuve par dichotomie).
+- **Théorème de Heine** : toute fonction continue sur un segment est uniformément continue (preuve par l'absurde et Bolzano-Weierstrass).
+- **Inégalité des accroissements finis** : si $|f'| \le M$ sur $]a, b[$, alors $|f(b) - f(a)| \le M(b - a)$ ; corollaires : dérivée nulle $\Rightarrow$ fonction constante, dérivée positive $\Rightarrow$ fonction croissante.
 
-Theoreme des accroissements finis (TAF) : egalite des accroissements finis et application a la monotonie.
+### Algèbre linéaire (L1-L2)
 
-Formule de Taylor-Lagrange : approximation polynomiale et forme explicite du reste.
+- Théorème du rang pour les applications linéaires en dimension finie.
+- Formule de Grassmann.
+- Propriétés fondamentales des projecteurs et sous-espaces vectoriels supplémentaires.
 
-Algebre lineaire (L1-L2)
-Theoreme du rang pour les applications lineaires en dimension finie.
+### Arithmétique et structures
 
-Formule de Grassmann.
+- Théorème de Bézout et lemme de Gauss.
+- Théorème fondamental de l'arithmétique (existence et unicité de la décomposition en facteurs premiers).
 
-Proprietes fondamentales des projecteurs et sous-espaces vectoriels supplementaires.
+## Fichiers
 
-Arithmetique et structures
-Theoreme de Bezout et lemme de Gauss.
+- `theoreme-analyse.tex` : source LaTeX de toutes les démonstrations d'analyse ci-dessus.
+- `different theoreme approche en premiere annee.pdf` : version PDF compilée du document.
+- `README.md` : description et index du projet.
 
-Theoreme fondamental de l'arithmetique (existence et unicite de la decomposition en facteurs premiers).
+## Compilation du PDF
 
-Structure du repertoire
-analyse/ : sources LaTeX et versions PDF compilees pour l'analyse.
+Le PDF est compilé automatiquement par une GitHub Action (`.github/workflows/build-latex.yml`) à chaque modification de `theoreme-analyse.tex` : elle compile le document avec LaTeX et met à jour le PDF dans le dépôt. En local, compiler avec `pdflatex` (deux passages pour la table des matières) :
 
-algebre/ : demonstrations d'algebre generale et lineaire.
-
-README.md : description et index du projet.
+```sh
+pdflatex theoreme-analyse.tex
+pdflatex theoreme-analyse.tex
+```
