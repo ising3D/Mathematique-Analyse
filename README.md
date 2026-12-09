@@ -1,43 +1,45 @@
-# Mathématique — Analyse (L1)
+# Mathématique — Analyse
 
-Ce dépôt regroupe les démonstrations détaillées des théorèmes fondamentaux abordés au cours de la licence de mathématiques. L'objectif est de formaliser rigoureusement les preuves vues en cours et en travaux dirigés, de travailler la rédaction en LaTeX et de maintenir une base claire pour les révisions.
+Démonstrations détaillées des théorèmes d'analyse réelle de première année de licence, rédigées en LaTeX et en français. Chaque preuve est rédigée rigoureusement, dans le but de formaliser les résultats vus en cours et en travaux dirigés et de disposer d'une base claire pour les révisions.
 
-## Sommaire des démonstrations
+## Sommaire
 
-### Analyse réelle (L1)
+### Théorème fondamental de l'analyse
 
-- **Théorème fondamental de l'analyse** : dérivabilité de l'intégrale à borne supérieure variable et calcul via les primitives.
-- **Théorème des bornes atteintes (Weierstrass)** : compacité séquentielle sur un segment via Bolzano-Weierstrass.
-- **Condition nécessaire d'extremum local** : annulation de la dérivée pour un extremum intérieur.
-- **Théorème de Rolle** : existence d'un point à dérivée nulle entre deux points de même valeur.
-- **Théorème des accroissements finis (TAF)** : égalité des accroissements finis et application à la monotonie.
-- **Formule de Taylor-Lagrange** : approximation polynomiale et forme explicite du reste.
-- **Théorème des valeurs intermédiaires** : toute valeur comprise entre $f(a)$ et $f(b)$ est atteinte par une fonction continue sur $[a, b]$ (preuve par dichotomie).
-- **Théorème de Heine** : toute fonction continue sur un segment est uniformément continue (preuve par l'absurde et Bolzano-Weierstrass).
-- **Inégalité des accroissements finis** : si $|f'| \le M$ sur $]a, b[$, alors $|f(b) - f(a)| \le M(b - a)$ ; corollaires : dérivée nulle $\Rightarrow$ fonction constante, dérivée positive $\Rightarrow$ fonction croissante.
+- Dérivabilité de l'intégrale à borne supérieure variable : toute primitive d'une fonction continue.
+- Calcul d'une intégrale via les primitives : $\int_a^b f(t)\,dt = G(b) - G(a)$.
 
-### Algèbre linéaire (L1-L2)
+### Piliers de l'analyse réelle en L1
 
-- Théorème du rang pour les applications linéaires en dimension finie.
-- Formule de Grassmann.
-- Propriétés fondamentales des projecteurs et sous-espaces vectoriels supplémentaires.
+- Théorème des bornes atteintes (Weierstrass) : une fonction continue sur un segment est bornée et atteint ses bornes.
+- Condition nécessaire d'extremum local : la dérivée s'annule en un extremum intérieur.
+- Théorème de Rolle : existence d'un point à dérivée nulle entre deux points de même valeur.
+- Théorème des accroissements finis : $f(b) - f(a) = f'(c)(b - a)$ pour un $c \in {]a, b[}$.
+- Formule de Taylor-Lagrange : approximation polynomiale et forme explicite du reste.
 
-### Arithmétique et structures
+### Continuité sur un segment et accroissements finis
 
-- Théorème de Bézout et lemme de Gauss.
-- Théorème fondamental de l'arithmétique (existence et unicité de la décomposition en facteurs premiers).
+- Théorème des valeurs intermédiaires : toute valeur comprise entre $f(a)$ et $f(b)$ est atteinte par une fonction continue sur $[a, b]$ (preuve par dichotomie).
+- Théorème de Heine : toute fonction continue sur un segment est uniformément continue (preuve par l'absurde et Bolzano-Weierstrass).
+- Inégalité des accroissements finis : si $|f'| \le M$ sur $]a, b[$, alors $|f(b) - f(a)| \le M(b - a)$ ; corollaires : dérivée nulle $\Rightarrow$ fonction constante, dérivée positive $\Rightarrow$ fonction croissante.
 
 ## Fichiers
 
-- `theoreme-analyse.tex` : source LaTeX de toutes les démonstrations d'analyse ci-dessus.
+- `theoreme-analyse.tex` : source LaTeX de toutes les démonstrations ci-dessus.
 - `different theoreme approche en premiere annee.pdf` : version PDF compilée du document.
-- `README.md` : description et index du projet.
+- `README.md` : présentation du dépôt.
 
-## Compilation du PDF
+## Compiler le document
 
-Le PDF est compilé automatiquement par une GitHub Action (`.github/workflows/build-latex.yml`) à chaque modification de `theoreme-analyse.tex` : elle compile le document avec LaTeX et met à jour le PDF dans le dépôt. En local, compiler avec `pdflatex` (deux passages pour la table des matières) :
+Avec une installation LaTeX complète, deux passages sont nécessaires pour la table des matières :
 
 ```sh
 pdflatex theoreme-analyse.tex
 pdflatex theoreme-analyse.tex
 ```
+
+Le PDF produit est `theoreme-analyse.pdf` ; il correspond au fichier `different theoreme approche en premiere annee.pdf` du dépôt.
+
+## Voir aussi
+
+L'intégrale de Gauss en 3D, avec sa démonstration en LaTeX, sa preuve formelle en Lean et sa vérification numérique en C, fait l'objet d'un dépôt séparé : [ising3D/gauss-3d](https://github.com/ising3D/gauss-3d).
